@@ -1,6 +1,53 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background-color: #0d0e10;
-  color: white;
-  font-family: sans-serif;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Escritorio: enlaces visibles en fila y botón hamburguesa oculto */
+.menu-hamburguesa {
+  display: none;
+  background: none;
+  border: 1px solid #00ffcc;
+  color: #00ffcc;
+  font-size: 24px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.navbar-lista {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/* Celular: botón hamburguesa visible y enlaces ocultos hasta hacer clic */
+@media (max-width: 768px) {
+  .menu-hamburguesa {
+    display: block;
+  }
+
+  .navbar-lista {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #151515;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .navbar-lista.abierto {
+    display: flex;
+  }
 }
