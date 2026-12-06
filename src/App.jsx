@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CarritoProvider } from './context/CarritoContext';
 import MainLayout from './views/MainLayout';
+import Home from './views/Home';
 import ProductCatalog from './views/ProductCatalog';
 import ProductDetail from './views/ProductDetail';
 import Carrito from './views/Carrito';
@@ -16,7 +17,7 @@ function App() {
       <CarritoProvider>
         <Routes>
           <Route element={<MainLayout />}>
-            <Route path="/" element={<h1 style={{ color: 'white', textAlign: 'center', marginTop: '50px' }}>Inicio - Mundo Gamer</h1>} />
+            <Route path="/" element={<Home />} />
             <Route path="/carrito" element={<Carrito />} />
             <Route path="/productos" element={<ProductCatalog />} />
             <Route path="/producto/:id" element={<ProductDetail />} />
@@ -37,4 +38,5 @@ function App() {
 }
 
 export default App;
+
 
