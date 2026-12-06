@@ -11,9 +11,12 @@ function Navbar() {
   const [hoverAdmin, setHoverAdmin] = useState(false);
   const [hoverLogin, setHoverLogin] = useState(false);
 
-  const { cantidadTotal } = useContext(CarritoContext);
+  const { carrito } = useContext(CarritoContext);
   const { usuario, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+
+  // Suma total de unidades en el carrito
+  const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
 
   const cerrarMenu = () => setMenuAbierto(false);
 
@@ -76,7 +79,7 @@ function Navbar() {
               onMouseEnter={() => setHoverCart(true)}
               onMouseLeave={() => setHoverCart(false)}
             >
-              🛒 Carrito {cantidadTotal > 0 && `(${cantidadTotal})`}
+              🛒 Carrito {totalUnidades > 0 && `(${totalUnidades})`}
             </Link>
           </li>
 
